@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Elegance - Ethnic & Jewellery Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Enhanced CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdf8f0; /* Warm off-white background */
+            color: #4a4a4a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); /* Gradient for depth */
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>'); /* Subtle texture */
+            opacity: 0.1;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            margin: 0;
+            font-size: 3.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #D2691E 0%, #B8860B 100%);
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(210, 105, 30, 0.2);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 25px;
+            font-weight: 600;
+            font-size: 1.2em;
+            position: relative;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #FFD700;
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .hero {
+            background-image: linear-gradient(rgba(139, 69, 19, 0.6), rgba(210, 105, 30, 0.4)), url('https://via.placeholder.com/1200x500/8B4513/FFD700?text=Eternal+Elegance+Ethnic+Wear'); /* Enhanced gradient overlay */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            background: linear-gradient(45deg, #FFD700, #FFFFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: #8B4513;
+            font-size: 3em;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #D2691E, #FFD700);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.15);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.25);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(45deg, #FF6B6B, #FFD700);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            color: #D2691E;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .product-info p {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.8em;
+            color: #8B4513;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .about-text {
+            text-align: center;
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        footer p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1em;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #FFD700;
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5em; }
+            .hero h2 { font-size: 2.5em; padding: 20px; }
+            nav a { display: block; margin: 15px 0; }
+            .products { grid-template-columns: 1fr; gap: 30px; }
+            .hero { background-attachment: scroll; height: 400px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Eternal Elegance</h1>
+        <p>Discover Timeless Ethnic Wear & Exquisite Jewellery</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#ethnic">Ethnic Wear</a>
+        <a href="#jewellery">Jewellery</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <h2>Welcome to Ethnic & Jewellery Paradise</h2>
+    </section>
+
+    <div class="container">
+        <section id="ethnic" class="section">
+            <h2>Ethnic Wear Collection</h2>
+            <div class="products">
+                <div class="product-card">
+                    <span class="badge">New</span>
+                    <img src="https://via.placeholder.com/280x250/8B4513/FFD700?text=Saree" alt="Saree">
+                    <div class="product-info">
+                        <h3>Silk Saree</h3>
+                        <p>Handwoven silk saree with intricate embroidery.</p>
+                        <div class="price">2000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="badge">Sale</span>
+                    <img src="https://via.placeholder.com/280x250/D2691E/FFFFFF?text=Kurta" alt="Kurta">
+                    <div class="product-info">
+                        <h3>Embroidered Kurta</h3>
+                        <p>Traditional kurta for men, perfect for festivals.</p>
+                        <div class="price">1300rs<span style="text-decoration: line-through; color: #999; font-size: 0.8em;">3500</span></div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/280x250/8B4513/FFD700?text=Lehenga" alt="Lehenga">
+                    <div class="product-info">
+                        <h3>Bridal Lehenga</h3>
+                        <p>Stunning lehenga choli with zari work.</p>
+                        <div class="price">3000rs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jewellery" class="section">
+            <h2>Jewellery Collection</h2>
+            <div class="products">
+                <div class="product-card">
+                    <span class="badge">Best Seller</span>
+                    <img src="https://via.placeholder.com/280x250/FFD700/D2691E?text=Necklace" alt="Necklace">
+                    <div class="product-info">
+                        <h3>Gold Necklace</h3>
+                        <p>Elegant temple jewellery necklace.</p>
+                        <div class="price">500rs</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/280x250/8B4513/FFFFFF?text=Earrings" alt="Earrings">
+                    <div class="product-info">
+                        <h3>Jhumka Earrings</h3>
+                        <p>Traditional silver jhumkas with pearls.</p>
+                        <div class="price">300rs</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="badge">New</span>
+                    <img src="https://via.placeholder.com/280x250/D2691E/FFD700?text=Bangles" alt="Bangles">
+                    <div class="product-info">
+                        <h3>Kundan Bangles</h3>
+                        <p>Set of kundan bangles for ethnic occasions.</p>
+                        <div class="price">600rs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2>About Us</h2>
+            <div class="about-text">
+                Eternal Elegance is a premier destination for authentic ethnic wear and fine jewellery. 
+                Inspired by cultural heritage, we curate collections that blend tradition with modern elegance. 
+                Shop with us for quality pieces that celebrate your roots and add sparkle to every occasion.
+            </div>
+        </section>
+    </div>
+
+    <footer id="contact">
+        <p>&copy; 2023 Eternal Elegance. All rights reserved. | Email: info@eternalelegance.com | Phone: +1-123-456-7890</p>
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🐦</a>
+        </div>
+    </footer>
+</body>
+</html>
