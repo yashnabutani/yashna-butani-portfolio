@@ -1,104 +1,23 @@
-/* ================= TYPING EFFECT ================= */
+// Rotating role text
+const roles=["Frontend Developer","Web Developer","AI & ML Enthusiast","UI/UX Enthusiast"];
+const typing=document.getElementById("typing");
+let role=0,pos=0,erase=false;
+function typeRole(){const word=roles[role];typing.textContent=word.slice(0,pos);if(!erase&&pos<word.length){pos++;setTimeout(typeRole,85)}else if(!erase){erase=true;setTimeout(typeRole,1300)}else if(pos>0){pos--;setTimeout(typeRole,40)}else{erase=false;role=(role+1)%roles.length;setTimeout(typeRole,220)}}
+typeRole();
 
-const typingText = [
-    "Computer Science Engineer",
-    "AI & ML Enthusiast",
-    "Web Developer",
-    "Data Science Enthusiast"
-];
+// Mobile navigation
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+menuToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open))});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}));
 
-let textIndex = 0;
-let charIndex = 0;
-let deleting = false;
+// Reveal content as it enters the viewport
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
 
-const typingElement =
-    document.getElementById("typing");
+// Highlight the current section in the navigation
+const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")===("#"+entry.target.id)))}),{rootMargin:"-35% 0px -55% 0px"});
+document.querySelectorAll("main section[id]").forEach(section=>sectionObserver.observe(section));
 
-
-function typeEffect() {
-
-    const currentText =
-        typingText[textIndex];
-
-
-    if (!deleting) {
-
-        typingElement.textContent =
-            currentText.substring(
-                0,
-                charIndex + 1
-            );
-
-        charIndex++;
-
-
-        if (
-            charIndex ===
-            currentText.length
-        ) {
-
-            deleting = true;
-
-            setTimeout(
-                typeEffect,
-                1500
-            );
-
-            return;
-        }
-
-    }
-
-    else {
-
-        typingElement.textContent =
-            currentText.substring(
-                0,
-                charIndex - 1
-            );
-
-        charIndex--;
-
-
-        if (charIndex === 0) {
-
-            deleting = false;
-
-            textIndex++;
-
-            if (
-                textIndex >=
-                typingText.length
-            ) {
-
-                textIndex = 0;
-
-            }
-
-        }
-
-    }
-
-
-    setTimeout(
-        typeEffect,
-        deleting ? 50 : 100
-    );
-
-}
-
-
-typeEffect();
-
-
-
-/* ================= E-COMMERCE ================= */
-
-function openEcommerce() {
-    window.location.href = "projects/ecommerce/index.html";
-}
-
-/* ================= AI STUDY BUDDY ================= */
-function openStudyBuddy() {
-    window.location.href = "projects/study-buddy/index.html";
-}
+// Footer year
+document.getElementById("year").textContent=new Date().getFullYear();
